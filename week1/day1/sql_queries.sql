@@ -91,7 +91,47 @@ select department_id, sum(salary) from Employee group by department_id having su
 --29 select departments with maximum salary above 75000
 select department_id, max(salary) from Employee group by department_id having max(salary) > 75000;
 
---30 select all employees ordered by their salary in descending order
-select * from Employee order by salary desc;
+--30 select all employees ordered by their salary in ascending order
+select * from Employee order by salary asc;
 
+--31 select all employees ordered by their age in descending order
+select * from Employee order by age desc; 
 
+--32 Select all employees ordered by their hire date in ascending order
+select * from Employee order by hire_date asc;
+
+--33 select all employees ordered by their department and then by salary 
+select * from Employee order by department_id, salary desc;
+
+--35 select the department ordered by their total salary of their employees
+select department_id, sum(salary) from Employee group by department_id order by sum(salary) desc;
+
+--select the employees names along with their department names
+select e.name as employee_name, d.name as department_name from Employee e join Department d on e.department_id = d.id;
+
+--select project names along with the department names they belong to
+select p.name as project_name, d.name as department_name from Project p join Department d on p.department_id = d.id;
+
+--select employee names and their corresponding project names
+select e.name as employee_name, p.name as project_name from Employee e join Project p on e.department_id = p.department_id;
+
+--select all employees and their department names, including those who do not belong to any department
+select e.name as employee_name, d.name as department_name from Employee e left join Department d on e.department_id = d.id;
+
+--select all departments and their employees ,including those departments that do not have any employees
+select d.name as department_name, e.name as employee_name from Department d left join Employee e on d.id = e.department_id;
+
+--select employees who are not assigned to any project
+select e.name as employee_name from Employee e left join Project p on e.department_id = p.department_id where p.id is null;
+
+--select employees and the number of projects their department is working on
+select e.name as employee_name, COUNT(p.id) as project_count from Employee e left join Project p on e.department_id = p.department_id group by e.name;
+
+--select the departments with the no employees
+select d.name as department_name from Department d left join Employee e on d.id = e.department_id where e.id is null;
+
+--select employee names who share the same department with 'John Doe'
+select e.name as employee_name from Employee e join Employee e2 on e.department_id = e
+
+--select the department names with the highest average salary
+select d.name as department_name, avg(e.salary) as average_salary from Department d join Employee e on d.id = e.department_id group by d.name order by average_salary desc limit 1;
